@@ -1,0 +1,46 @@
+import { test, expect } from "@playwright/test";
+
+test('Purchase a item ', async ({ page }) => {
+
+    await page.goto('https://www.saucedemo.com/');
+
+    await page.getByRole('textbox', {name: 'Username'}).fill('standard_user');
+    await page.getByRole('textbox', {name: 'Password'}).fill('secret_sauce');
+    await page.getByRole('button', {name: 'Login'}).click();
+    await expect(page.getByRole('link', {name: 'Sauce Labs Backpack'}).first()).toBeVisible();
+
+    const itemsContainer = await page.locator('//*[@class="inventory_item"]').all();
+    const randomIndex = Math.floor(Math.random() * itemsContainer.length);
+    const randomItem = itemsContainer[randomIndex];
+
+    const expectName = await randomItem.locator('.inventory_item_name').innerText();
+    const expectDescription = await randomItem.locator('.inventory_item_desc').innerText();
+    const expectPrice = await randomItem.locator('.inventory_item_price').innerText();
+    
+    //console.log("Nombre: "+expectName,"\nDescripcion: " + expectDescription, "\nPrice: "+expectPrice);
+    console.log(`Nombre: ${expectName} \nDescripcion: ${expectDescription} \nPrice: ${expectPrice}`);
+    
+    await randomItem.getByRole('button', {name: "Add to cart"}).click();
+    console.log(itemsContainer.length);
+    
+    for (let i = 0; i < 6; i++) { // Simula 10 usuarios
+        //await randomItem.getByRole('button', {name: "Add to cart"}).click();
+        const currentItem = itemsContainer[i];
+        await currentItem.getByRole('button', { name: "Add to cart" }).click();
+    }
+    //for (let  of itemsContainer){
+    //    await randomItem.getByRole('button', {name: "Add to cart"}).click();
+    //}
+
+    await page.locator('//*[@id="shopping_cart_container"]').click();
+
+    await expect(page.getByRole('button', {name: 'Checkout'})).toBeVisible();
+
+    const actualName = await page.locator('.inventory_item_name').innerText();
+    const actualDesciption = await page.locator('.inventory_item_desc').innerText();
+    const actualPrice = await page.locator('.inventory_item_price').innerText();
+
+    await page.getByRole('button', {name: 'Checkout'}).click();
+    console.log(`Nombre: ${actualName} \nDescripcion: ${actualDesciption} \nPrice: ${actualPrice}`);
+
+})
