@@ -37,7 +37,18 @@ test('Purchase a item ', async ({ page }) => {
     //const actualPrice = await page.locator('.inventory_item_price').innerText();
 
     await page.getByRole('button', {name: 'Checkout'}).click();
-    await page.pause();
     //console.log(`Nombre: ${actualName} \nDescripcion: ${actualDesciption} \nPrice: ${actualPrice}`);
+
+    const name = await page.getByRole('textbox', {name: 'First Name'}).fill('Juan Jose');
+    const lastName = await page.getByRole('textbox', {name: 'Last Name'}).fill('Estrella');
+    const postalCode = await page.getByRole('textbox', {name: 'Zip/Postal Code'}).fill('28004');
+
+
+    const button = await page.getByRole('button', {name: 'Continue'}).click();
+
+    await page.getByRole('button', {name: 'Finish'}).click();
+
+    await expect(page.getByRole('heading', {name: 'Thank you for your order!'})).toBeVisible();
+    //await page.pause();
 
 })
