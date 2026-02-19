@@ -1,13 +1,20 @@
 import { test, expect } from "@playwright/test";
+import { LoginPage } from "./pageObjects/loginPage";
 
 test('Purchase a item ', async ({ page }) => {
 
     await page.goto('https://www.saucedemo.com/');
 
-    await page.getByRole('textbox', {name: 'Username'}).fill('standard_user');
-    await page.getByRole('textbox', {name: 'Password'}).fill('secret_sauce');
-    await page.getByRole('button', {name: 'Login'}).click();
-    await expect(page.getByRole('link', {name: 'Sauce Labs Backpack'}).first()).toBeVisible();
+    //await page.getByRole('textbox', {name: 'Username'}).fill('standard_user');
+    //await page.getByRole('textbox', {name: 'Password'}).fill('secret_sauce');
+    //await page.getByRole('button', {name: 'Login'}).click();
+    //await expect(page.getByRole('link', {name: 'Sauce Labs Backpack'}).first()).toBeVisible();
+
+    const loginPage = new LoginPage(page);
+    await loginPage.fillUsername('standard_user');
+    await loginPage.fillPassword('secret_sauce');
+    await loginPage.clickLogin();
+    await loginPage.checkSuccesfullLogin();
 
     const itemsContainer = await page.locator('//*[@class="inventory_item"]').all();
     const randomIndex = Math.floor(Math.random() * itemsContainer.length);
@@ -50,5 +57,27 @@ test('Purchase a item ', async ({ page }) => {
 
     await expect(page.getByRole('heading', {name: 'Thank you for your order!'})).toBeVisible();
     //await page.pause();
+
+})
+
+test('Only login users', async ({ page }) =>{
+    
+    await page.goto('https://www.saucedemo.com/');
+
+    const loginPage = new LoginPage(page);
+    await loginPage.fillUsername('problem_user');
+    await loginPage.fillPassword('secret_sauce');
+    await loginPage.clickLogin();
+    await loginPage.checkSuccesfullLogin();
+
+})
+
+test('Login con una funcion', async ({ page }) =>{
+    
+    await page.goto('https://www.saucedemo.com/');
+
+    const loginPage = new LoginPage(page);
+    await loginPage.loginWithCredentials('problem_user', 'secret_sauce');
+    await loginPage.checkSuccesfullLogin();
 
 })
