@@ -23,24 +23,21 @@ test('Purchase a item ', async ({ page }) => {
     await randomItem.getByRole('button', {name: "Add to cart"}).click();
     console.log(itemsContainer.length);
     
-    for (let i = 0; i < 6; i++) { // Simula 10 usuarios
-        //await randomItem.getByRole('button', {name: "Add to cart"}).click();
+    for (let i = 0; i < randomIndex; i++) { 
         const currentItem = itemsContainer[i];
         await currentItem.getByRole('button', { name: "Add to cart" }).click();
     }
-    //for (let  of itemsContainer){
-    //    await randomItem.getByRole('button', {name: "Add to cart"}).click();
-    //}
-
+    
     await page.locator('//*[@id="shopping_cart_container"]').click();
 
     await expect(page.getByRole('button', {name: 'Checkout'})).toBeVisible();
 
-    const actualName = await page.locator('.inventory_item_name').innerText();
-    const actualDesciption = await page.locator('.inventory_item_desc').innerText();
-    const actualPrice = await page.locator('.inventory_item_price').innerText();
+    //const actualName = await page.locator('.inventory_item_name').innerText();
+    //const actualDesciption = await page.locator('.inventory_item_desc').innerText();
+    //const actualPrice = await page.locator('.inventory_item_price').innerText();
 
     await page.getByRole('button', {name: 'Checkout'}).click();
-    console.log(`Nombre: ${actualName} \nDescripcion: ${actualDesciption} \nPrice: ${actualPrice}`);
+    await page.pause();
+    //console.log(`Nombre: ${actualName} \nDescripcion: ${actualDesciption} \nPrice: ${actualPrice}`);
 
 })
