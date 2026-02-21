@@ -5,11 +5,6 @@ test('Purchase a item ', async ({ page }) => {
 
     await page.goto('https://www.saucedemo.com/');
 
-    //await page.getByRole('textbox', {name: 'Username'}).fill('standard_user');
-    //await page.getByRole('textbox', {name: 'Password'}).fill('secret_sauce');
-    //await page.getByRole('button', {name: 'Login'}).click();
-    //await expect(page.getByRole('link', {name: 'Sauce Labs Backpack'}).first()).toBeVisible();
-
     const loginPage = new LoginPage(page);
     await loginPage.fillUsername('standard_user');
     await loginPage.fillPassword('secret_sauce');
@@ -60,14 +55,22 @@ test('Purchase a item ', async ({ page }) => {
 
 })
 
-test('Only login users', async ({ page }) =>{
+test('Only login users', async ({ page }, testInfo) =>{
     
     await page.goto('https://www.saucedemo.com/');
 
     const loginPage = new LoginPage(page);
     await loginPage.fillUsername('problem_user');
+    await page.screenshot({path: 'screenshots/username.png'});
     await loginPage.fillPassword('secret_sauce');
+
+    await testInfo.attach('Password',{
+        body: await page.screenshot(),
+        contentType: 'image/png'
+        
+    })
     await loginPage.clickLogin();
+    await page.screenshot({path: 'screenshots/login.png', fullPage:true});
     await loginPage.checkSuccesfullLogin();
 
 })
